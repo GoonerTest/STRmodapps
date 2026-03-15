@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spectra Tag Reborn Mod Apps</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{height:100vh;display:flex;justify-content:center;align-items:center;background:#050505;overflow:hidden;position:relative;}
+.background{position:absolute;width:200%;height:200%;background:radial-gradient(circle at 20% 20%, rgba(255,255,255,0.05), transparent 25%),radial-gradient(circle at 80% 30%, rgba(255,255,255,0.04), transparent 25%),radial-gradient(circle at 50% 80%, rgba(255,255,255,0.03), transparent 25%);filter:blur(90px);animation:moveBg 14s linear infinite alternate;}
+@keyframes moveBg{0%{transform:translate(-10%,-10%) rotate(0deg);}100%{transform:translate(10%,10%) rotate(8deg);}}
+.container{position:relative;z-index:2;width:500px;padding:35px;background:rgba(20,20,20,0.92);border:1px solid rgba(255,255,255,0.1);border-radius:24px;backdrop-filter:blur(16px);box-shadow:0 0 35px rgba(255,255,255,0.08);animation:fadeUp 1s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+h1{text-align:center;margin-bottom:25px;color:white;font-size:28px;}
+label{color:white;margin-bottom:6px;display:block;font-weight:600;}
+input,textarea{width:100%;padding:14px;margin-bottom:20px;background:#111;border:1px solid #333;border-radius:14px;color:white;outline:none;transition:.3s;}
+input:focus,textarea:focus{border-color:#777;box-shadow:0 0 12px rgba(255,255,255,0.15);}
+button{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(90deg,#2d2d2d,#3f3f3f);color:white;cursor:pointer;font-size:15px;transition:.3s;}
+button:hover{transform:translateY(-2px);box-shadow:0 0 18px rgba(255,255,255,0.15);}
+</style>
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+<h1>Spectra Tag Reborn Apps</h1>
+
+<label for="discord">Discord Username</label>
+<input id="discord" placeholder="Discord user#1234">
+
+<label for="benefit">What will you do to benefit our game?</label>
+<textarea id="benefit" placeholder="Your answer"></textarea>
+
+<label for="racist">If you see someone being racist, what will you do?</label>
+<textarea id="racist" placeholder="Your answer"></textarea>
+
+<label for="modder">If there’s a modder/apker, what do you do?</label>
+<textarea id="modder" placeholder="Your answer"></textarea>
+
+<label for="staffFlex">Say there’s another staff flexing their items, what do you do?</label>
+<textarea id="staffFlex" placeholder="Your answer"></textarea>
+
+<label for="sys">Is sys tuff?</label>
+<textarea id="sys" placeholder="Your answer"></textarea>
+
+<button onclick="sendWebhook()">Submit</button>
+</div>
+
+<script>
+async function sendWebhook(){
+  const discord = document.getElementById("discord").value;
+  const benefit = document.getElementById("benefit").value;
+  const racist = document.getElementById("racist").value;
+  const modder = document.getElementById("modder").value;
+  const staffFlex = document.getElementById("staffFlex").value;
+  const sys = document.getElementById("sys").value;
+
+  const webhook = "https://discord.com/api/webhooks/1482828503505178837/tBMLiqauZyOkfDV4oMk7TosXzo4_36dMeJje99kwld01FgTqB0V2rtYvj9-2IKS7UBMP";
+
+  const data = {
+    content:
+`New Staff Application
+
+User?: ${discord}
+Benefit: ${benefit}
+Racism: ${racist}
+Apker: ${modder}
+Staff Abuse: ${staffFlex}
+Sys Tuff: ${sys}`
+  };
+
+  try {
+    const response = await fetch(webhook,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(data)
+    });
+    if(response.ok){
+      alert("Submitted successfully!");
+    }else{
+      alert("Failed to submit. HTTP status: "+response.status);
+    }
+  } catch(e){
+    alert("Error sending to webhook: "+e.message);
+  }
+}
+</script>
+
+</body>
+</html>
